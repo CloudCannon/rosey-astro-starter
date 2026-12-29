@@ -5,7 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run rosey && npm run index:search",
+    "rosey": "npm run rosey:generate && npm run rosey:locales && npm run rosey:build",
+    "rosey:generate": "rosey generate --source dist",
+    "rosey:locales": "rosey-cloudcannon-connector write-locales --source rosey --dest dist --locales fr,de",
+    "rosey:build": "rm -rf _untranslated_site && mv dist _untranslated_site && rosey build --source _untranslated_site --dest dist --default-language en --exclusions \"\\.(html?)$\"",
+    "index:search": "pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -27,5 +32,8 @@
     "rosey-cloudcannon-connector": "^2.0.1",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

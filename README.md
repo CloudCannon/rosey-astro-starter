@@ -67,10 +67,8 @@ The dev server runs on port `10101` by default and opens CloudCannon in your bro
 files in this repo. Content edits sync to disk as you make them; re-run `npm run build` after changing
 components or templates to refresh the preview.
 
-`npm run build` produces the English site only — Rosey runs in `.cloudcannon/postbuild`, after the
-Astro build. To preview the translated site locally, run the commands in that file after `npm run build`,
-then serve the result with `cloudcannon dev dist`. Note that it moves `dist` to `_untranslated_site`,
-so re-run `npm run build` before your next plain preview.
+`npm run build` is the whole build, translations included, and it's the same command CloudCannon runs.
+`_untranslated_site` is the English-only build that Rosey translates from; it's gitignored.
 
 Before you commit configuration changes, validate them:
 
@@ -158,7 +156,9 @@ Three page-building components are included:
 
 The site is built in English, then [Rosey](https://rosey.app/) produces the French and German copies after the Astro build. Every language is served under a prefix — `/en/`, `/fr/`, `/de/` — and `/` is a redirect page Rosey generates.
 
-The pipeline lives in `.cloudcannon/postbuild`: Pagefind, then `rosey generate` (scans the built HTML for translation keys into `rosey/base.json`), then `write-locales` (syncs those keys into `rosey/locales/*.json`), then `rosey build` (writes the translated site).
+The pipeline is the `rosey` script in `package.json`, which `npm run build` runs after `astro build`: `rosey generate` (scans the built HTML for translation keys into `rosey/base.json`), then `write-locales` (syncs those keys into `rosey/locales/*.json`), then `rosey build` (writes the translated site). Pagefind runs last, so it indexes every language.
+
+If you change a site's build command in CloudCannon, keep it running `npm run build`. `astro build` on its own skips Rosey.
 
 **CloudCannon requires `CLOUDCANNON_SYNC_PATHS=/rosey/`** so the files generated during the build are committed back to the repo. It's preset in `.cloudcannon/initial-site-settings.json` for new sites; existing sites need it added in their site settings. Without it, translations are lost on every build.
 
@@ -201,7 +201,21 @@ Tag **slugs** stay English because they're the URL (`/fr/tags/markdown/`); only 
 2. Create `src/content/blog_<code>/`, mirroring `src/content/blog/`
 3. Register the collection in `src/content.config.ts`
 4. In `cloudcannon.config.yml`: add a `blog_<code>` collection with `url: '/<code>/blog/[full_slug]/'`, a `data_config.locales_<code>` entry, and the collection to `collection_groups`
-5. Add the code to `--locales` in `.cloudcannon/postbuild`
+5. Add the code to `--locales` in the `rosey:locales` script in `package.json`
+
+## Search
+
+[Pagefind](https://pagefind.app/) adds a search box to the blog listing pages. `npm run build` runs it last, as the `index:search` script. Keep it after `rosey`, so it indexes the finished pages in every language.
+
+- **What's indexed:** blog posts only. `src/layouts/Post.astro` puts `data-pagefind-body` on the post body, and Pagefind skips every page without that attribute. The thumbnail in each result comes from `data-pagefind-meta` on the post's main image.
+- **Index another page:** add `data-pagefind-body` to the element that holds its content.
+- **Leave something out:** add `data-pagefind-ignore` to an element inside the indexed content.
+- **Languages:** each page is indexed under its `<html lang>`, so visitors get results in the language they're reading.
+- **Add the box to another page:** copy the `<div>` around `#search` from `src/pages/blog/[...page].astro`. It loads Pagefind's stylesheet and script, then starts the search box.
+
+Search needs the output of `npm run build`. It doesn't work under `npm run dev`, which has no index.
+
+To remove it, delete that `<div>` from `src/pages/blog/[...page].astro` and `src/pages/[locale]/blog/[...page].astro`, take `index:search` out of `package.json`, and uninstall `pagefind`.
 
 ## Learn More
 
@@ -213,7 +227,7 @@ Tag **slugs** stay English because they're the URL (`/fr/tags/markdown/`); only 
 ## Project Structure
 
 ```
-├── .cloudcannon/          # CloudCannon schemas, postbuild, editor guide
+├── .cloudcannon/          # CloudCannon schemas, editor guide
 ├── cloudcannon.config.yml # CloudCannon configuration
 ├── data/                  # Site-wide data files
 ├── public/                # Static assets
