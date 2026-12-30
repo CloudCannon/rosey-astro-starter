@@ -121,3 +121,12 @@
 .align-center { text-align: center; }
 .align-right { text-align: right; }
 .align-justify { text-align: justify; }
+
+/* Empty text stays in the page so editors can type into it. */
+body:not(.cms-editor-active) .is-empty {
+  display: none;
+}
+
+.cms-editor-active .is-empty {
+  min-height: 1lh;
+}

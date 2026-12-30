@@ -11,6 +11,13 @@ seo:
   author_twitter_handle:
   open_graph_type:
   no_index: false
+  translations:
+    fr:
+      title: "Astro Multilingual Starter"
+      page_description: "Un point de départ pour les développeurs souhaitant créer un site web avec Astro, en utilisant les Editable Regions dans CloudCannon."
+    de:
+      title: "Astro Multilingual Starter"
+      page_description: "Ein Ausgangspunkt für Entwickler, die eine Website mit Astro und Editable Regions in CloudCannon erstellen möchten."
 hero_block:
   _name: Hero
   _uuid: 62ab02a7-7456-4180-8be1-a62e5f545f52

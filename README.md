@@ -166,8 +166,8 @@ If you change a site's build command in CloudCannon, keep it running `npm run bu
 
 | | Used for | Edited in |
 | --- | --- | --- |
-| **Rosey keys** (`data-rosey`) | Shared UI, headings, nav, footer, page titles/descriptions | `rosey/locales/*.json` — via the visual editor or the Locales collection |
-| **Split-by-directory collections** | Blog post bodies, where a whole article differs per language | `src/content/blog_fr/`, `blog_de/` — ordinary content files |
+| **Rosey keys** (`data-rosey`) | Shared UI, headings, nav, footer, page titles/descriptions | `rosey/locales/*.json` — via the translate button in the Visual Editor, or translation fields for text that isn't on the page |
+| **Split-by-directory collections** | Blog post bodies, where a whole article differs per language | `src/content/blog_fr/`, `blog_de/` — ordinary content files. Tag names are in `data/tags.json` |
 
 Locale config is centralised in `src/utils/locales.ts` (collection name, date locale, display label per language). `localizePath()` prefixes in-site links.
 
@@ -177,7 +177,7 @@ They also pass `hideLocaleSwitcher`, which sets `data-rcc-exclude` to every loca
 
 ### Mixed pages
 
-The blog listing keeps its switcher, because half of it *is* Rosey-keyed. Switching locale in the Visual Editor translates the `blog:title` heading and the tag chips, but leaves post titles in the default language — the switcher is a client-side swap of `[data-rosey]` elements, and those titles come from `blog_<locale>` files that were never part of this page's build.
+The blog listing keeps its switcher, because half of it *is* Rosey-keyed. Switching locale in the Visual Editor translates the `blog:title` heading, but leaves post titles and tag names in the default language — the switcher is a client-side swap of `[data-rosey]` elements, and the French list is built from `blog_fr` files that were never part of this page's build.
 
 That's the expected split, and adding a key to the title would make it worse: `/en/blog/` and `/fr/blog/` are both natively built, so one key is captured from both, collapses to a single entry keeping the default-language original, and Rosey then overwrites the correct titles on `/fr/blog/`.
 
@@ -185,15 +185,17 @@ That's the expected split, and adding a key to the title would make it worse: `/
 
 ### Head/SEO text
 
-Rosey scans `<head>`, but untagged head text is copied to translated pages unchanged. `Layout.astro` takes a `roseySeo` prop that keys `<title>` and the meta description as `{roseyRoot}:page_title` / `:page_description`. Routes serving many pages from one template pass `roseyTitleKey` / `roseyDescriptionKey` explicitly instead.
+Rosey scans `<head>`, but untagged head text is copied to translated pages unchanged. `Layout.astro` takes a `roseySeo` prop that keys `<title>` and the meta description as `{roseyRoot}:page_title` / `:page_description`.
 
-It's opt-in per page on purpose: split-by-directory post pages must **not** have head keys, since their titles already come from translated frontmatter and a Rosey value would override it.
+It's opt-in per page on purpose: split-by-directory post pages and tag pages must **not** have head keys, since their titles are already translated and a Rosey value would override them.
 
-Head text isn't on the page, so it can't be edited inline — it's only reachable through the Locales collection.
+Head text isn't on the page, so it's translated in fields: `seo.translations` in each page's front matter, and `data/translations.json` for the About and 404 pages, the default description and the "Recent Posts" heading. The components emit those values beside the key (helpers in `src/utils/rosey.ts`), and `write-locales` copies them into the locale files.
 
 ### Tags
 
-Tag **slugs** stay English because they're the URL (`/fr/tags/markdown/`); only the **label** is translated, under a shared `tags:<slug>` key so each label is translated once for every chip and heading that uses it. `src/pages/[locale]/tags/[tag]/[...page].astro` builds tag pages per language so each lists that language's posts.
+Each item in `data/tags.json` has a `slug`, a `name` and `translations` for each language. Posts store the slug, which is the same in every language because it's the URL (`/fr/tags/markdown/`). `tagName()` in `src/utils/tags.ts` looks up the name for the page's language. Every page showing a tag is built once per language, so tags have no Rosey keys.
+
+Both tag routes build a page for every tag used in **any** language, and `src/layouts/Tag.astro` shows a message when that language has no posts. Without those pages the locale picker would lead to a 404, or to a copy of the English page that Rosey makes for any missing URL.
 
 ### Adding a language
 
@@ -202,6 +204,7 @@ Tag **slugs** stay English because they're the URL (`/fr/tags/markdown/`); only 
 3. Register the collection in `src/content.config.ts`
 4. In `cloudcannon.config.yml`: add a `blog_<code>` collection with `url: '/<code>/blog/[full_slug]/'`, a `data_config.locales_<code>` entry, and the collection to `collection_groups`
 5. Add the code to `--locales` in the `rosey:locales` script in `package.json`
+6. Add the code to `translations` for each tag in `data/tags.json`, to the `tags` structure in `cloudcannon.config.yml`, and to `data/translations.json`
 
 ## Search
 

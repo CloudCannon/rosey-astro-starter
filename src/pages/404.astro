@@ -1,13 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { roseyValue, siteValues } from "../utils/rosey";
 ---
 
-<Layout title="404 - Not Found" roseySeo>
+<Layout title="404 - Not Found" titleTranslations={siteValues("not_found_title")} roseySeo>
   <section class="flex flex-col items-center justify-center min-h-[60vh] px-8">
     <img src="/images/404.png" alt="Error illustration" class="max-w-sm mb-8" />
-    <h1 class="text-3xl md:text-4xl font-bold mb-4" data-rosey="heading">Page not found!</h1>
+    <h1 class="text-3xl md:text-4xl font-bold mb-4" data-rosey="heading" {...roseyValue(siteValues("not_found_heading"))}>Page not found!</h1>
     <a href="/" class="text-blue-600 hover:text-blue-800 font-medium text-lg">
-      &larr; <span data-rosey="back_home">Back home</span>
+      &larr; <span data-rosey="back_home" {...roseyValue(siteValues("not_found_back_home"))}>Back home</span>
     </a>
   </section>
 </Layout>

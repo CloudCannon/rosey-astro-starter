@@ -2,7 +2,7 @@
 import type { ImageMetadata } from "astro";
 import Picture from "../utility/picture.astro";
 import { localizePath, dateLocaleFor } from "../../utils/locales";
-import { tagLabel } from "../../utils/tags";
+import { tagName } from "../../utils/tags";
 
 const { data, id, loading, locale } = Astro.props;
 const { title, thumb_image_path, thumb_image_alt, post_hero } = data;
@@ -30,16 +30,13 @@ const imageSrc = images[thumb_image_path]?.default ?? thumb_image_path;
   </a>
   <div class="mt-3">
     {tags?.length > 0 && (
-      // Slugs are the URL and stay canonical; only the label is translated. The
-      // `tags` root makes each label one global key, shared by every chip.
-      <div class="flex flex-wrap gap-2 mb-2" data-rosey-root="tags">
+      <div class="flex flex-wrap gap-2 mb-2">
         {tags.map((tag: string) => (
           <a
             href={localizePath(`/tags/${tag}/`, locale)}
             class="bg-gray-100 text-blue-600 text-xs font-medium px-2 py-1 rounded no-underline"
-            data-rosey={tag}
           >
-            {tagLabel(tag)}
+            {tagName(tag, locale)}
           </a>
         ))}
       </div>

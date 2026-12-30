@@ -8,5 +8,12 @@ seo:
   author_twitter_handle:
   open_graph_type:
   no_index: false
+  translations:
+    fr:
+      title:
+      page_description:
+    de:
+      title:
+      page_description:
 page_size: 6
 ---

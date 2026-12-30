@@ -16,7 +16,7 @@ const markdownContent = content ? md.render(content) : "";
 {
   dataProp ? (
     <div
-      class="prose"
+      class:list={["prose", !content?.trim() && "is-empty"]}
       data-editable="text"
       data-prop={dataProp}
       data-rosey={dataRosey}

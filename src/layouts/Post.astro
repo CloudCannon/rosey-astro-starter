@@ -4,6 +4,7 @@ import PostSummary from "../components/blog/summary.astro";
 import PostHero from "../components/blog/post-hero/post-hero.astro";
 import { getCollection } from "astro:content";
 import { blogCollectionFor } from "../utils/locales";
+import { roseyValue, siteValues } from "../utils/rosey";
 
 type Props = {
   frontmatter: {
@@ -47,7 +48,7 @@ const filteredPosts = posts.filter(
   {
     filteredPosts.length > 0 && (
       <section class="mx-auto max-w-6xl px-8 pb-16" data-rosey-root="">
-        <h2 class="text-2xl font-bold mb-6" data-rosey="recent_posts">Recent Posts</h2>
+        <h2 class="text-2xl font-bold mb-6" data-rosey="recent_posts" {...roseyValue(siteValues("recent_posts"))}>Recent Posts</h2>
         <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {filteredPosts.slice(0, 3).map((post) => (
             <li>

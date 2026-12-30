@@ -11,6 +11,15 @@ const seoSchema = z
     author_twitter_handle: z.string().nullable(),
     open_graph_type: z.string().nullable(),
     no_index: z.boolean(),
+    translations: z
+      .record(
+        z.string(),
+        z.object({
+          title: z.string().nullable(),
+          page_description: z.string().nullable(),
+        }),
+      )
+      .optional(),
   })
   .optional();
 

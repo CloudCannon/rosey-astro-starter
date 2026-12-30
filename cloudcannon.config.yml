@@ -132,6 +132,10 @@ collections_config:
         comment: To add a new tag, go to the [tags data file](cloudcannon:collections/data/tags.json).
         options:
           values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
           empty_type: array
   blog_fr:
     path: src/content/blog_fr
@@ -186,6 +190,10 @@ collections_config:
         type: multiselect
         options:
           values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
           empty_type: array
   blog_de:
     path: src/content/blog_de
@@ -240,6 +248,10 @@ collections_config:
         type: multiselect
         options:
           values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
           empty_type: array
   data:
     path: data
@@ -276,26 +288,6 @@ collections_config:
         type: file
         comment: ICO fallback icon for browsers that don't support SVG favicons.
 
-  locales:
-    path: rosey/locales
-    name: Locales
-    icon: translate
-    disable_add: true
-    disable_add_folder: true
-    disable_file_actions: true
-    _inputs:
-      value:
-        type: html
-        label: Translation
-        cascade: true
-      original:
-        hidden: true
-        cascade: true
-      _base_original:
-        disabled: true
-        hidden: false
-        label: Original Text
-        cascade: true
 collection_groups:
   - heading: Pages
     collections:
@@ -306,9 +298,52 @@ collection_groups:
   - heading: Data
     collections:
       - data
-  - heading: Translations
-    collections:
-      - locales
+
+file_config:
+  - glob: data/tags.json
+    _inputs:
+      $:
+        type: array
+        label: Tags
+        options:
+          structures: _structures.tags
+  - glob: data/translations.json
+    _inputs:
+      $:
+        label: Translations
+        comment: Blank fields show the English.
+      fr:
+        type: object
+        label: French
+      de:
+        type: object
+        label: German
+      title_format:
+        type: text
+        label: 'Page title format'
+        comment: "Use {title} for the page's title, e.g. {title} | Site name."
+      default_description:
+        type: textarea
+        label: 'Default description'
+        comment: "Used on pages with no English description of their own."
+      recent_posts:
+        type: text
+        label: 'Recent Posts heading'
+      no_tagged_posts:
+        type: text
+        label: 'Tag page with no posts'
+      about_title:
+        type: text
+        label: 'About page title'
+      not_found_title:
+        type: text
+        label: '404 page title'
+      not_found_heading:
+        type: text
+        label: '404 heading'
+      not_found_back_home:
+        type: text
+        label: '404 link: Back home'
 
 data_config:
   tags:
@@ -350,6 +385,38 @@ _editables:
     image_size_attributes: true
 
 _structures:
+  tags:
+    values:
+      - label: Tag
+        icon: style
+        preview:
+          text:
+            - key: name
+            - Tag
+          subtext:
+            - key: slug
+          icon: style
+        value:
+          slug:
+          name:
+          translations:
+            fr:
+            de:
+        _inputs:
+          slug:
+            type: text
+            comment: 'The web address in every language, e.g. "building" gives /fr/tags/building/. Use lowercase letters, numbers and hyphens. Posts store this, so if you change it, pick the tag again on each post.'
+          name:
+            type: text
+          translations:
+            type: object
+            comment: Blank fields show the English.
+          translations.fr:
+            type: text
+            label: French
+          translations.de:
+            type: text
+            label: German
   content_blocks:
     values:
       - label: Left Right
@@ -494,6 +561,32 @@ _inputs:
         subtext:
           - key: page_description
           - 'Update SEO values for the page'
+  seo.translations:
+    type: object
+    label: Translations
+    comment: Blank fields show the English.
+  seo.translations.fr:
+    type: object
+    label: French
+  seo.translations.fr.title:
+    type: text
+    label: Page title (French)
+    comment: The site name is added after it, except on the home page.
+  seo.translations.fr.page_description:
+    type: textarea
+    label: Page description (French)
+    comment: Falls back to the translated site default if the English is blank too.
+  seo.translations.de:
+    type: object
+    label: German
+  seo.translations.de.title:
+    type: text
+    label: Page title (German)
+    comment: The site name is added after it, except on the home page.
+  seo.translations.de.page_description:
+    type: textarea
+    label: Page description (German)
+    comment: Falls back to the translated site default if the English is blank too.
   layout:
     hidden: true
   date:

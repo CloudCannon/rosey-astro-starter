@@ -10,7 +10,6 @@ other two. Visitors get a language picker (EN / FR / DE) in the site header.
 - [Blog](cloudcannon:collections/blog) — English posts
 - [Blog (Français)](cloudcannon:collections/blog_fr) · [Blog (Deutsch)](cloudcannon:collections/blog_de) — translated posts
 - [Data](cloudcannon:collections/data) — navigation, site details, tags
-- [Locales](cloudcannon:collections/locales) — every translation in one list
 
 ## Editing pages
 
@@ -51,8 +50,10 @@ Three things to know:
   shared by all three languages. To change any of those, switch back to Original.
 - **The sidebar fields always edit English**, whichever language you're previewing.
 - **Some text isn't on the page**, so it can't be clicked — the browser tab title
-  and the description search engines show. Those live in
-  [Locales](cloudcannon:collections/locales), described below.
+  and the description search engines show. Translate those in the page's
+  **Search engine optimization** section, under **Translations**. The About page's
+  title and a few shared labels are in
+  [translations.json](cloudcannon:collections/data/translations.json).
 
 ## Keeping translations up to date
 
@@ -99,12 +100,12 @@ to switch to on the page itself.
 
 The [blog listing page](cloudcannon:collections/pages) does have a translate button,
 but it only changes some of what you see. Switch it to French and the page's own
-text translates — the "Blog" heading and the tag names — while the **post titles
-below stay in English**.
+text translates — the "Blog" heading — while the **posts below, and their tags,
+stay in English**.
 
-That's expected. Those titles come from the French copies of the posts, which
-aren't part of this page, so the translate button can't reach them. Translate a
-post title by opening it in [Blog (Français)](cloudcannon:collections/blog_fr) or
+That's expected. The French list is built from the French copies of the posts,
+which aren't part of this page, so the translate button can't reach them. Translate
+a post title by opening it in [Blog (Français)](cloudcannon:collections/blog_fr) or
 [Blog (Deutsch)](cloudcannon:collections/blog_de).
 
 To see how the listing really looks in French, open the published site and use the
@@ -124,9 +125,14 @@ The tag **name** is translated, but the **web address stays English** — a Fren
 visitor sees "Développement" on a page at `/fr/tags/building/`. That's deliberate,
 so links keep working in every language.
 
-Tag names aren't typed on the page — translate them in
-[Locales](cloudcannon:collections/locales), where they're grouped under `tags`.
-Translate a tag once and it updates everywhere it appears.
+Translate a tag's name in [tags.json](cloudcannon:collections/data/tags.json), under
+**Translations**. It updates everywhere the tag appears, and a blank translation
+shows the English name. If you change a tag's **slug**, pick the tag again on every
+post that uses it.
+
+A tag that no French post uses still has a French page, which says there are no
+posts yet. That message is in
+[translations.json](cloudcannon:collections/data/translations.json).
 
 ## Site-wide content
 
@@ -137,29 +143,10 @@ every page:
   (the year is added automatically)
 - **site.json** — the site title, description, default author, and the image used
   when pages are shared on social media
-- **tags.json** — the list of tags blog posts can use
+- **tags.json** — the tags blog posts can use, and their translated names
 
 Header, footer and menu text is translated the same way as page text: switch
 language using the translate button and edit it in place.
-
-## All translations in one place
-
-[Locales](cloudcannon:collections/locales) lists every translated piece of text for
-French and German, with the English original shown beside it for reference. It's
-the quickest way to work through a batch of translations, or to find one you can't
-locate on a page. Editing here is exactly the same as editing on the page — the two
-stay in step.
-
-A few things can **only** be translated here, because they don't appear on the page:
-
-- `page_title` — the text in the browser tab and as the search-result heading
-- `page_description` — the summary search engines show
-- `tags` — tag names, wherever they appear
-- `tag_page_titles` — the browser tab title for each tag's page
-
-Names are grouped by where they belong, so `about:page_title` is the About page's
-tab title. If one shows as out of date, the English was edited since it was last
-translated — the review panel works the same as it does on the page.
 
 ## Publishing
 

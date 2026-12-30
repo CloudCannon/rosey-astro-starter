@@ -34,14 +34,14 @@ const imageSrc = allImages[image.image_path]?.default ?? image.image_path;
         data-editable="text"
         data-prop="heading"
         data-rosey="heading"
-        class="text-3xl md:text-5xl font-bold leading-tight text-balance">
+        class:list={["text-3xl md:text-5xl font-bold leading-tight text-balance", !heading && "is-empty"]}>
         {heading}
       </h1>
       <div class="text-lg text-gray-600 max-w-prose">
         <Markdown content={subheading} dataProp="subheading" dataRosey="subheading" dataType="block" />
       </div>
       {
-        button?.link && (
+        button?.link && button.text?.trim() && (
           <a
             href={button.link}
             class="mt-2 inline-block w-fit rounded-lg bg-blue-600 px-6 py-3 text-white font-medium hover:bg-blue-700 transition-colors">

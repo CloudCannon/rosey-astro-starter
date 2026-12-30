@@ -6,6 +6,15 @@ import Header from "../components/navigation/header.astro";
 import Footer from "../components/navigation/footer.astro";
 import { SEO } from "astro-seo";
 import { localeCodes } from "../utils/locales";
+import {
+  localeValues,
+  roseyValue,
+  roseyValueAttrs,
+  siteValues,
+  titleValues,
+  type ByLocale,
+  type Translations,
+} from "../utils/rosey";
 
 export interface SEOProps {
   page_description: string | null;
@@ -15,16 +24,15 @@ export interface SEOProps {
   no_index: boolean | null;
   open_graph_type: string | null;
   author_twitter_handle: string | null;
+  translations?: Translations;
 }
 
 export interface Props {
   title: string;
   seo?: SEOProps;
+  // For pages with no front matter. Others use `seo.translations`.
+  titleTranslations?: ByLocale;
   roseyRoot?: string;
-  // Override the derived keys where one route serves many pages, so each needs
-  // its own key (taxonomy titles) or one shared key (their descriptions).
-  roseyTitleKey?: string;
-  roseyDescriptionKey?: string;
   // Opt-in, not a default: split-by-directory pages must not have head keys —
   // their head comes from translated frontmatter, which a Rosey value overrides.
   roseySeo?: boolean;
@@ -37,9 +45,8 @@ export interface Props {
 const {
   seo,
   title,
+  titleTranslations,
   roseyRoot,
-  roseyTitleKey,
-  roseyDescriptionKey,
   roseySeo,
   hideLocaleSwitcher,
 } = Astro.props;
@@ -57,22 +64,28 @@ const pageRoseyRoot = roseyRoot ?? derivedRoseyRoot;
 // astro-seo renders <title>/<meta name="description"> with no way to attach
 // data-rosey attributes, so where we have keys we suppress its versions and
 // emit our own instead.
-const titleKey =
-  roseyTitleKey ?? (roseySeo ? `${pageRoseyRoot}:page_title` : undefined);
-const descriptionKey =
-  roseyDescriptionKey ??
-  (roseySeo ? `${pageRoseyRoot}:page_description` : undefined);
+const titleKey = roseySeo ? `${pageRoseyRoot}:page_title` : undefined;
+const descriptionKey = roseySeo ? `${pageRoseyRoot}:page_description` : undefined;
 
 let pageTitle = "";
+let pageTitleValues: ByLocale = {};
+const titles = titleTranslations ?? localeValues(seo?.translations, "title");
 if (!title) {
   pageTitle = site.site_title;
 } else if (Astro.url.pathname === "/") {
   pageTitle = title;
+  pageTitleValues = titles;
 } else {
   pageTitle = `${title} | ${site.site_title}`;
+  pageTitleValues = titleValues(title, titles, `{title} | ${site.site_title}`);
 }
 
 const description = seo?.page_description ?? site.description;
+// A page with its own English description doesn't fall back to the default's translation.
+const descriptionValues = {
+  ...(seo?.page_description ? {} : siteValues("default_description")),
+  ...localeValues(seo?.translations, "page_description"),
+};
 const image = seo?.featured_image ?? site.image;
 const imagePath = path.join(baseUrl, image);
 const imageAlt = seo?.featured_image_alt ?? site.image_alt;
@@ -88,7 +101,11 @@ const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
     {site.favicon_svg && <link rel="icon" type="image/svg+xml" href={site.favicon_svg} />}
     <meta name="generator" content={Astro.generator} />
 
-    {titleKey && <title data-rosey={titleKey}>{pageTitle}</title>}
+    {
+      titleKey && (
+        <title data-rosey={titleKey} {...roseyValue(pageTitleValues)}>{pageTitle}</title>
+      )
+    }
     {
       descriptionKey && (
         <meta
@@ -97,6 +114,7 @@ const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
           data-rosey-attrs-explicit={JSON.stringify({
             content: descriptionKey,
           })}
+          {...roseyValueAttrs({ content: descriptionValues })}
         />
       )
     }

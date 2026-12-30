@@ -1,0 +1,51 @@
+---
+import type { Page } from "astro";
+import { getEntry, type CollectionEntry } from "astro:content";
+import siteTranslations from "../../data/translations.json";
+import BlogList from "../components/blog/list.astro";
+import BlogPagination from "../components/blog/pagination";
+import Layout from "./Layout.astro";
+import { isLocale, localizePath } from "../utils/locales";
+import { tagName } from "../utils/tags";
+
+interface Props {
+  tag: string;
+  page: Page<CollectionEntry<"blog" | "blog_fr" | "blog_de">>;
+  locale?: string;
+}
+
+const { tag, page, locale } = Astro.props;
+const heading = tagName(tag, locale);
+const seo = (await getEntry("pages", "blog"))?.data.seo;
+const text = isLocale(locale) ? siteTranslations[locale] : undefined;
+
+const description =
+  (locale && seo?.translations?.[locale]?.page_description) ||
+  seo?.page_description ||
+  text?.default_description ||
+  null;
+---
+
+<!-- Built once per language with its own text, so nothing here has a Rosey key. -->
+<Layout
+  title={heading}
+  seo={seo && { ...seo, page_description: description }}
+  roseyRoot="tags"
+  hideLocaleSwitcher
+>
+  <div class="mx-auto max-w-6xl px-8 py-16">
+    <h1 class="text-3xl md:text-4xl font-bold text-center mb-8">{heading}</h1>
+    <section>
+      {
+        page.data.length > 0 ? (
+          <BlogList posts={page.data} locale={locale} />
+        ) : (
+          <p class="text-center text-gray-500">
+            {text?.no_tagged_posts || "No posts with this tag yet."}
+          </p>
+        )
+      }
+      <BlogPagination pagination={page} basePath={localizePath(`/tags/${tag}`, locale)} />
+    </section>
+  </div>
+</Layout>

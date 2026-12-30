@@ -1,8 +1,9 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { siteValues } from "../../utils/rosey";
 ---
 
-<Layout title="About" roseySeo>
+<Layout title="About" titleTranslations={siteValues("about_title")} roseySeo>
   <section class="py-16 md:py-24">
     <div class="mx-auto max-w-3xl px-8">
       <h1

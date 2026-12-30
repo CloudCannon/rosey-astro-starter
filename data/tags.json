@@ -1,17 +1,122 @@
 [
-  "markdown",
-  "formatting",
-  "data",
-  "seo",
-  "inputs",
-  "navigation",
-  "accessibility",
-  "editing",
-  "building",
-  "pagination",
-  "images",
-  "icons",
-  "styling",
-  "tailwind",
-  "search"
+  {
+    "slug": "markdown",
+    "name": "Markdown",
+    "translations": {
+      "fr": "Markdown",
+      "de": "Markdown"
+    }
+  },
+  {
+    "slug": "formatting",
+    "name": "Formatting",
+    "translations": {
+      "fr": "Mise en forme",
+      "de": "Formatierung"
+    }
+  },
+  {
+    "slug": "data",
+    "name": "Data",
+    "translations": {
+      "fr": "Données",
+      "de": "Daten"
+    }
+  },
+  {
+    "slug": "seo",
+    "name": "SEO",
+    "translations": {
+      "fr": "SEO",
+      "de": "SEO"
+    }
+  },
+  {
+    "slug": "inputs",
+    "name": "Inputs",
+    "translations": {
+      "fr": "Champs",
+      "de": "Eingabefelder"
+    }
+  },
+  {
+    "slug": "navigation",
+    "name": "Navigation",
+    "translations": {
+      "fr": "Navigation",
+      "de": "Navigation"
+    }
+  },
+  {
+    "slug": "accessibility",
+    "name": "Accessibility",
+    "translations": {
+      "fr": "Accessibilité",
+      "de": "Barrierefreiheit"
+    }
+  },
+  {
+    "slug": "editing",
+    "name": "Editing",
+    "translations": {
+      "fr": "Édition",
+      "de": "Bearbeitung"
+    }
+  },
+  {
+    "slug": "building",
+    "name": "Building",
+    "translations": {
+      "fr": "Développement",
+      "de": "Entwicklung"
+    }
+  },
+  {
+    "slug": "pagination",
+    "name": "Pagination",
+    "translations": {
+      "fr": "Pagination",
+      "de": "Seitennummerierung"
+    }
+  },
+  {
+    "slug": "images",
+    "name": "Images",
+    "translations": {
+      "fr": "Images",
+      "de": "Bilder"
+    }
+  },
+  {
+    "slug": "icons",
+    "name": "Icons",
+    "translations": {
+      "fr": "Icônes",
+      "de": "Symbole"
+    }
+  },
+  {
+    "slug": "styling",
+    "name": "Styling",
+    "translations": {
+      "fr": "Style",
+      "de": "Gestaltung"
+    }
+  },
+  {
+    "slug": "tailwind",
+    "name": "Tailwind",
+    "translations": {
+      "fr": "Tailwind",
+      "de": "Tailwind"
+    }
+  },
+  {
+    "slug": "search",
+    "name": "Search",
+    "translations": {
+      "fr": "Recherche",
+      "de": "Suche"
+    }
+  }
 ]

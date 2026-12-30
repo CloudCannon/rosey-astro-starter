@@ -12,16 +12,14 @@ const { _uuid, heading, text_content } = Astro.props;
 
 <section class="py-12 md:py-20" data-rosey-ns={_uuid}>
   <div class="mx-auto max-w-3xl px-8">
-    {heading && (
-      <h2
-        data-editable="text"
-        data-prop="heading"
-        data-rosey="heading"
-        class="text-2xl md:text-3xl font-bold mb-6 text-balance"
-      >
-        {heading}
-      </h2>
-    )}
+    <h2
+      data-editable="text"
+      data-prop="heading"
+      data-rosey="heading"
+      class:list={["text-2xl md:text-3xl font-bold mb-6 text-balance", !heading && "is-empty"]}
+    >
+      {heading}
+    </h2>
     <div class="text-gray-600">
       <Markdown content={text_content} dataProp="text_content" dataRosey="text_content" dataType="block" />
     </div>

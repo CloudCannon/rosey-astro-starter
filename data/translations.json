@@ -1,0 +1,22 @@
+{
+  "fr": {
+    "title_format": "",
+    "default_description": "Un modèle de départ pour Astro avec les Editable Regions, pour le CMS CloudCannon.",
+    "recent_posts": "Articles récents",
+    "about_title": "À propos",
+    "not_found_title": "404 - Page introuvable",
+    "not_found_heading": "Page introuvable !",
+    "not_found_back_home": "Retour à l'accueil",
+    "no_tagged_posts": "Aucun article avec ce tag pour l'instant."
+  },
+  "de": {
+    "title_format": "",
+    "default_description": "Eine Startvorlage für Astro mit Editable Regions, für das CMS CloudCannon.",
+    "recent_posts": "Neueste Beiträge",
+    "about_title": "Über uns",
+    "not_found_title": "404 - Seite nicht gefunden",
+    "not_found_heading": "Seite nicht gefunden!",
+    "not_found_back_home": "Zurück zur Startseite",
+    "no_tagged_posts": "Noch keine Beiträge mit diesem Schlagwort."
+  }
+}
